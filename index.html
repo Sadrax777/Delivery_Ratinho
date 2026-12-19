@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ratinho &amp; Silvia — Cardápio Digital</title>
+    <meta name="description" content="Peça agora no Ratinho &amp; Silvia! Esfihas abertas, pizzas, omeletes, panquecas, combos e bebidas em poucos cliques.">
+    <meta name="theme-color" content="#0f0f11">
+    <!-- Open Graph (prévia bonita ao compartilhar no WhatsApp) -->
+    <meta property="og:title" content="Ratinho &amp; Silvia — Cardápio Digital">
+    <meta property="og:description" content="Monte seu pedido em poucos cliques: Combo 10 Mini Esfihas + Devito 2L, esfihas abertas, pizzas e muito mais!">
+    <meta property="og:type" content="website">
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐭</text></svg>">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: '#0f0f11',
+                        surface: '#1a1a1f',
+                        surfaceLight: '#25252c',
+                        tomato: '#e63946',
+                        tomatoDark: '#c1121f',
+                        gold: '#f4b400',
+                        goldLight: '#ffd166',
+                        cream: '#fdf8f0'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0f11;
+            color: #fdf8f0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbar for category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth animations */
+        @keyframes pulse-scale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+        }
+        .animate-pulse-scale {
+            animation: pulse-scale 0.35s ease-in-out;
+        }
+        @keyframes slide-up {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slide-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fade-in 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-cream min-h-screen pb-28 selection:bg-gold selection:text-charcoal">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <!-- Logo Badge -->
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold to-amber-600 flex items-center justify-center shadow-lg shadow-gold/20 shrink-0 text-charcoal font-black text-xl border-2 border-cream/20">
+                    <span role="img" aria-label="Chef Ratinho">🐭</span>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-extrabold text-base sm:text-lg leading-tight tracking-tight truncate text-cream">
+                        Ratinho <span class="text-gold">&amp;</span> Silvia
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-zinc-400 truncate flex items-center gap-1.5">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Aberto • Lanchonete &amp; Pizzaria
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sound Toggle -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="soundToggleBtn" type="button" onclick="toggleSound()" title="Ligar/Desligar Som" aria-label="Ligar ou desligar sons do site"
+                    class="w-10 h-10 rounded-xl bg-surfaceLight border border-white/10 flex items-center justify-center text-gold hover:bg-white/10 active:scale-95 transition">
+                    <svg id="soundIconOn" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <svg id="soundIconOff" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="max-w-3xl mx-auto px-4 pb-2.5">
+            <div class="relative">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input id="searchInput" type="search" placeholder="Buscar esfiha, pizza, omelete, devito..."
+                    oninput="handleSearch(this.value)"
+                    class="w-full bg-surface border border-white/10 rounded-xl pl-10 pr-9 py-2.5 text-sm text-cream placeholder-zinc-500 focus:outline-none focus:border-gold/70 focus:ring-1 focus:ring-gold/50 transition">
+                <button id="clearSearchBtn" type="button" onclick="clearSearch()" aria-label="Limpar busca" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-cream p-1">
+                    ✕
+                </button>
+            </div>
+        </div>
+
+        <!-- Sticky Category Tabs -->
+        <nav class="max-w-3xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto no-scrollbar" id="categoryTabs" aria-label="Categorias do cardápio">
+            <!-- Rendered by JS -->
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="max-w-3xl mx-auto px-4 pt-4 space-y-6">
+
+        <!-- Hero Promo Banner -->
+        <section id="heroBanner" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-tomatoDark via-tomato to-amber-700 p-4 sm:p-5 shadow-xl border border-gold/30">
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold text-charcoal font-black text-[11px] uppercase tracking-wider shadow">
+                        🔥 Promoção Black Ratinho
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-black text-white leading-tight">
+                        10 Mini Esfihas + 1 Devito 2L
+                    </h2>
+                    <p class="text-xs sm:text-sm text-cream/90 max-w-md">
+                        Escolha seus sabores favoritos (salgadas e doces!) e peça em poucos cliques.
+                    </p>
+                </div>
+                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                    <div class="text-left sm:text-right">
+                        <span class="block text-[11px] text-cream/80 line-through">R$ 68,00</span>
+                        <span class="text-2xl font-black text-goldLight drop-shadow">R$ 50,00</span>
+                    </div>
+                    <button type="button" onclick="openComboModal()"
+                        class="px-4 py-2.5 rounded-xl bg-charcoal text-gold font-bold text-xs sm:text-sm hover:bg-zinc-900 active:scale-95 transition shadow-lg border border-gold/30">
+                        Montar Combo →
+                    </button>
+                </div>
+            </div>
+            <!-- Decorative subtle circle -->
+            <div class="absolute -right-8 -bottom-10 w-36 h-36 rounded-full bg-gold/20 blur-2xl pointer-events-none"></div>
+        </section>
+
+        <!-- Product Sections Container -->
+        <div id="menuContainer" class="space-y-8 pb-6">
+            <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-14 space-y-3">
+            <div class="text-5xl">🔍</div>
+            <h3 class="text-lg font-bold text-cream">Nenhum item encontrado</h3>
+            <p class="text-sm text-zinc-400">Tente buscar por "cupim", "calabresa", "omelete" ou "devito".</p>
+            <button type="button" onclick="clearSearch()" class="mt-2 px-4 py-2 rounded-xl bg-surfaceLight text-gold text-sm font-semibold hover:bg-white/10 active:scale-95 transition">
+                Ver todo o cardápio
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="max-w-3xl mx-auto px-4 pb-6 pt-2 text-center text-[11px] text-zinc-500">
+        Ratinho &amp; Silvia • Lanchonete &amp; Pizzaria
+    </footer>
+
+    <!-- ==================== FLOATING CART BAR ==================== -->
+    <div id="floatingCartBar" class="fixed bottom-4 left-0 right-0 z-40 px-4 pointer-events-none transition-all duration-300 translate-y-24 opacity-0">
+        <div class="max-w-3xl mx-auto">
+            <button type="button" onclick="openCheckoutModal()"
+                class="w-full pointer-events-auto bg-gradient-to-r from-tomato to-tomatoDark hover:from-red-500 hover:to-red-700 text-white rounded-2xl p-3.5 shadow-2xl shadow-tomato/30 border border-white/15 flex items-center justify-between active:scale-[0.98] transition">
+                <div class="flex items-center gap-3">
+                    <div id="cartBadge" class="w-9 h-9 rounded-xl bg-charcoal/40 border border-white/20 flex items-center justify-center font-black text-sm">
+                        0
+                    </div>
+                    <div class="text-left">
+                        <span class="block text-xs text-white/80 font-medium leading-none">Ver seu pedido</span>
+                        <span class="block text-sm font-extrabold leading-tight">Finalizar em 1 toque</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="cartTotalBar" class="text-lg font-black text-goldLight">R$ 0,00</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white/90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 -translate-y-2">
+        <div class="bg-emerald-500 text-charcoal font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 whitespace-nowrap">
+            <span>✓</span>
+            <span id="toastMessage">Adicionado ao pedido!</span>
+        </div>
+    </div>
+
+    <!-- ==================== COMBO MODAL (10 Mini Esfihas + Devito 2L) ==================== -->
+    <div id="comboModal" onclick="handleBackdropClick(event, closeComboModal)" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-surface w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-white/10 shadow-2xl max-h-[90vh] flex flex-col animate-slide-up overflow-hidden">
+            <!-- Header -->
+            <div class="p-4 border-b border-white/10 flex items-center justify-between bg-surfaceLight/50">
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-gold">Promoção Especial</span>
+                    <h3 class="text-lg font-extrabold text-cream">Combo 10 Mini Esfihas + Devito 2L</h3>
+                </div>
+                <button type="button" onclick="closeComboModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white active:scale-95 transition">✕</button>
+            </div>
+
+            <!-- Content -->
+            <div class="p-4 overflow-y-auto space-y-4 flex-1">
+                <div class="flex items-center justify-between bg-charcoal/70 rounded-xl p-3 border border-white/5">
+                    <span class="text-xs sm:text-sm text-zinc-300">Escolha até <strong class="text-gold">10 mini esfihas</strong></span>
+                    <span id="comboCountBadge" class="px-2.5 py-1 rounded-lg bg-gold/20 text-gold font-black text-xs">0 / 10</span>
+                </div>
+
+                <!-- Quick preset -->
+                <button type="button" onclick="autoFillCombo()" class="w-full py-2 rounded-xl border border-dashed border-gold/50 text-gold text-xs font-bold hover:bg-gold/10 active:scale-[0.98] transition">
+                    ⚡ Preencher com os 10 sabores mais pedidos
+                </button>
+
+                <!-- Flavors list -->
+                <div id="comboFlavorsList" class="grid grid-cols-1 gap-2">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Devito Flavor -->
+                <div class="pt-2 border-t border-white/10 space-y-2">
+                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-400">Escolha seu Refrigerante Devito 2L:</label>
+                    <div class="grid grid-cols-3 gap-2" id="comboDevitoOptions">
+                        <button type="button" onclick="selectDevito('Guaraná')" data-devito="Guaraná" class="devito-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-gold text-charcoal border-gold">Guaraná</button>
+                        <button type="button" onclick="selectDevito('Cola')" data-devito="Cola" class="devito-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-surfaceLight text-cream border-white/10">Cola</button>
+                        <button type="button" onclick="selectDevito('Laranja')" data-devito="Laranja" class="devito-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-surfaceLight text-cream border-white/10">Laranja</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-4 border-t border-white/10 bg-surfaceLight/50">
+                <button type="button" id="addComboBtn" onclick="addComboToCart()"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold to-amber-500 text-charcoal font-black text-sm hover:brightness-110 active:scale-[0.98] transition shadow-lg">
+                    Adicionar Combo • R$ 50,00
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CHECKOUT / CART MODAL ==================== -->
+    <div id="checkoutModal" onclick="handleBackdropClick(event, closeCheckoutModal)" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-surface w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-white/10 shadow-2xl max-h-[92vh] flex flex-col animate-slide-up overflow-hidden">
+            <!-- Header -->
+            <div class="p-4 border-b border-white/10 flex items-center justify-between bg-surfaceLight/50">
+                <h3 class="text-lg font-extrabold text-cream flex items-center gap-2">
+                    🛒 Seu Pedido
+                </h3>
+                <button type="button" onclick="closeCheckoutModal()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white active:scale-95 transition">✕</button>
+            </div>
+
+            <!-- Cart Body -->
+            <div id="checkoutContent" class="p-4 overflow-y-auto space-y-5 flex-1">
+                <!-- Items list -->
+                <div id="cartItemsList" class="space-y-2.5"></div>
+
+                <!-- Delivery / Pickup Toggle -->
+                <div class="space-y-2 pt-2 border-t border-white/10">
+                    <label class="text-xs font-bold uppercase tracking-wider text-zinc-400">Como deseja receber?</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="btnDelivery" onclick="setOrderType('delivery')"
+                            class="py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-tomato text-white border-tomato">
+                            🛵 Entrega (Delivery)
+                        </button>
+                        <button type="button" id="btnPickup" onclick="setOrderType('pickup')"
+                            class="py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-surfaceLight text-zinc-300 border-white/10">
+                            🏪 Retirar no Balcão
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Customer Info -->
+                <div class="space-y-3">
+                    <div>
+                        <label for="customerName" class="block text-xs text-zinc-400 mb-1">Seu Nome *</label>
+                        <input id="customerName" type="text" placeholder="Ex: João Silva" autocomplete="name"
+                            class="w-full bg-charcoal border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-cream focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div id="addressGroup">
+                        <label for="customerAddress" class="block text-xs text-zinc-400 mb-1">Endereço de Entrega *</label>
+                        <input id="customerAddress" type="text" placeholder="Rua, número e bairro" autocomplete="street-address"
+                            class="w-full bg-charcoal border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-cream focus:outline-none focus:border-gold">
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Forma de Pagamento</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setPayment('Pix')" data-pay="Pix" class="pay-btn py-2 px-1 rounded-xl text-xs font-bold border transition bg-gold text-charcoal border-gold">💠 Pix</button>
+                            <button type="button" onclick="setPayment('Cartão')" data-pay="Cartão" class="pay-btn py-2 px-1 rounded-xl text-xs font-bold border transition bg-surfaceLight text-cream border-white/10">💳 Cartão</button>
+                            <button type="button" onclick="setPayment('Dinheiro')" data-pay="Dinheiro" class="pay-btn py-2 px-1 rounded-xl text-xs font-bold border transition bg-surfaceLight text-cream border-white/10">💵 Dinheiro</button>
+                        </div>
+                    </div>
+
+                    <!-- Sub-opção Cartão: Crédito ou Débito -->
+                    <div id="cardTypeGroup" class="hidden">
+                        <label class="block text-xs text-zinc-400 mb-1.5">Qual tipo de cartão?</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setCardType('Crédito')" data-card="Crédito" class="card-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-gold text-charcoal border-gold">Crédito</button>
+                            <button type="button" onclick="setCardType('Débito')" data-card="Débito" class="card-btn py-2 px-2 rounded-xl text-xs font-bold border transition bg-surfaceLight text-cream border-white/10">Débito</button>
+                        </div>
+                    </div>
+
+                    <div id="changeGroup" class="hidden">
+                        <label for="cashChange" class="block text-xs text-zinc-400 mb-1">Troco para quanto? (Opcional)</label>
+                        <input id="cashChange" type="text" placeholder="Ex: R$ 100,00"
+                            class="w-full bg-charcoal border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-cream focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div>
+                        <label for="orderNotes" class="block text-xs text-zinc-400 mb-1">Observações (Opcional)</label>
+                        <input id="orderNotes" type="text" placeholder="Ex: Sem cebola, capricha no orégano..."
+                            class="w-full bg-charcoal border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-cream focus:outline-none focus:border-gold">
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="bg-charcoal/80 rounded-2xl p-3.5 border border-white/10 space-y-1.5 text-sm">
+                    <div class="flex justify-between text-zinc-400">
+                        <span>Subtotal</span>
+                        <span id="summarySubtotal">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-zinc-400">
+                        <span>Taxa de entrega</span>
+                        <span id="summaryFee" class="text-emerald-400 font-semibold">A confirmar</span>
+                    </div>
+                    <div class="flex justify-between text-base font-black text-cream pt-1.5 border-t border-white/10">
+                        <span>Total</span>
+                        <span id="summaryTotal" class="text-gold">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <p id="checkoutError" class="hidden text-xs text-red-400 font-semibold text-center"></p>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-4 border-t border-white/10 bg-surfaceLight/50">
+                <button type="button" onclick="finalizeOrder()"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-charcoal font-black text-sm hover:brightness-110 active:scale-[0.98] transition shadow-lg shadow-emerald-500/20">
+                    ✓ Finalizar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-surface w-full max-w-md rounded-3xl border border-gold/30 p-6 text-center space-y-4 shadow-2xl animate-fade-in">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl border border-emerald-500/30">
+                🎉
+            </div>
+            <div>
+                <h3 class="text-xl font-black text-cream">Pedido Pronto!</h3>
+                <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+                    Obrigado, <span id="confirmName" class="text-gold font-semibold"></span>! Agora é só enviar o resumo no WhatsApp para confirmar.
+                </p>
+            </div>
+
+            <!-- Mensagem especial de agradecimento + comprovante para Pix -->
+            <div id="pixNoticeBox" class="hidden bg-gold/10 border border-gold/40 rounded-2xl p-3.5 text-left space-y-1">
+                <p class="text-xs font-black text-gold flex items-center gap-1.5">
+                    💛 Muito obrigado pela preferência!
+                </p>
+                <p class="text-xs text-cream/90 leading-relaxed">
+                    Ficamos muito felizes com o seu pedido! Para que a gente possa <strong>confirmar e iniciar o preparo imediatamente</strong>, por favor <strong>envie o comprovante do Pix</strong> direto no nosso WhatsApp logo abaixo.
+                </p>
+            </div>
+
+            <div class="bg-charcoal rounded-2xl p-3 text-left border border-white/10 max-h-40 overflow-y-auto">
+                <pre id="whatsappPreview" class="text-[11px] text-zinc-300 whitespace-pre-wrap font-mono"></pre>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2 pt-1">
+                <button type="button" onclick="copyOrderText()"
+                    class="w-full py-3 rounded-xl bg-surfaceLight border border-white/15 text-cream font-bold text-sm hover:bg-white/10 active:scale-95 transition">
+                    📋 Copiar Resumo do Pedido
+                </button>
+                <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" onclick="playSound('click')"
+                    class="w-full py-3 rounded-xl bg-emerald-500 text-charcoal font-black text-sm hover:bg-emerald-400 active:scale-95 transition flex items-center justify-center gap-2">
+                    💬 Enviar Pedido Direto no WhatsApp
+                </a>
+                <button type="button" onclick="closeConfirmAndReset()"
+                    class="w-full py-2.5 rounded-xl text-zinc-400 hover:text-white text-xs font-semibold transition">
+                    Fazer novo pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================
+           1. WEB AUDIO API - SYNTHESIZED SOUND ENGINE
+           ========================================================= */
+        const WHATSAPP_NUMBER = '5517996019200'; // <-- TROQUE AQUI PELO NÚMERO COMPLETO DO RATINHO (55 + DDD + NÚMERO)
+        const STORAGE_KEY = 'ratinho_silvia_cart_v1';
+
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } else if (type === 'add') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(380, now);
+                osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.13);
+            } else if (type === 'remove') {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(420, now);
+                osc.frequency.exponentialRampToValueAtTime(190, now + 0.1);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } else if (type === 'success') {
+                const freqs = [523.25, 659.25, 783.99, 1046.50];
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    const start = now + idx * 0.065;
+                    osc.frequency.setValueAtTime(f, start);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(0.1, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.48);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.5);
+                });
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIconOn').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('soundIconOff').classList.toggle('hidden', soundEnabled);
+            if (soundEnabled) playSound('click');
+        }
+
+        /* =========================================================
+           2. MENU DATA (Ratinho & Silvia)
+           ========================================================= */
+        const categories = [
+            { id: 'all', name: 'Todos', icon: '🍽️' },
+            { id: 'promos', name: 'Promoções', icon: '🔥' },
+            { id: 'esfihas', name: 'Esfihas Abertas', icon: '🥟' },
+            { id: 'pizzas', name: 'Pizzas', icon: '🍕' },
+            { id: 'omeletes', name: 'Omeletes & Panquecas', icon: '🍳' },
+            { id: 'bebidas', name: 'Bebidas & Sucos', icon: '🥤' }
+        ];
+
+        const comboFlavors = [
+            'Calabresa', 'Brócolis', '4 Queijos', 'Frango com Queijo',
+            'Palmito', 'Lombinho', 'Pizza', 'Pirogui',
+            'Chocolate Branco', 'Doce de Leite'
+        ];
+
+        const menuItems = [
+            // Promoções
+            {
+                id: 'combo-10',
+                category: 'promos',
+                name: 'Combo 10 Mini Esfihas + Devito 2L',
+                desc: 'Monte suas 10 mini esfihas (salgadas ou doces) + 1 Refrigerante Devito 2 Litros.',
+                price: 50.00,
+                badge: 'MAIS PEDIDO',
+                emoji: '🔥',
+                isCombo: true
+            },
+            // Esfihas Abertas
+            {
+                id: 'esf-cupim',
+                category: 'esfihas',
+                name: 'Esfiha de Cupim com Queijo',
+                desc: 'Lançamento! Cupim desfiado macio e suculento coberto com queijo derretido gratinado.',
+                price: 12.00,
+                badge: 'LANÇAMENTO',
+                emoji: '🥩'
+            },
+            { id: 'esf-bacon', category: 'esfihas', name: 'Bacon c/ Queijo', desc: 'Cubos de bacon crocante com mussarela derretida.', price: 9.00, emoji: '🥓' },
+            { id: 'esf-palmito-cat', category: 'esfihas', name: 'Palmito c/ Catupiry', desc: 'Palmito picado temperado com catupiry cremoso.', price: 9.00, emoji: '🌿' },
+            { id: 'esf-palmito-qj', category: 'esfihas', name: 'Palmito c/ Queijo', desc: 'Palmito fresco selecionado com mussarela.', price: 9.00, emoji: '🧀' },
+            { id: 'esf-atum-qj', category: 'esfihas', name: 'Atum c/ Queijo', desc: 'Atum de qualidade com cobertura de mussarela.', price: 10.00, emoji: '🐟' },
+            { id: 'esf-atum-ceb', category: 'esfihas', name: 'Atum c/ Cebola e Catupiry', desc: 'Atum, cebola fatiada e catupiry cremoso.', price: 10.00, emoji: '🧅' },
+            { id: 'esf-lombinho', category: 'esfihas', name: 'Lombinho', desc: 'Lombinho canadense fatiado com queijo especial.', price: 9.00, emoji: '🍖' },
+            { id: 'esf-brocolis', category: 'esfihas', name: 'Brócolis', desc: 'Brócolis temperado no alho com queijo.', price: 9.00, emoji: '🥦' },
+            { id: 'esf-escarola', category: 'esfihas', name: 'Escarola', desc: 'Escarola refogada leve com mussarela e bacon.', price: 9.00, emoji: '🥬' },
+            { id: 'esf-especial', category: 'esfihas', name: 'Especial da Casa', desc: 'Combinação secreta da cozinha do Ratinho & Silvia.', price: 11.00, emoji: '⭐' },
+            { id: 'esf-amoda', category: 'esfihas', name: 'À Moda da Casa', desc: 'Presunto, palmito, bacon, queijo e orégano.', price: 10.00, emoji: '🏠' },
+            { id: 'esf-ratinho', category: 'esfihas', name: 'Esfiha do Ratinho', desc: 'Recheio caprichado de 4 queijos e especiarias.', price: 10.00, emoji: '🐭' },
+
+            // Pizzas (Meia / Inteira)
+            { id: 'piz-simples', category: 'pizzas', name: 'Pizza Simples', desc: 'Presunto, mussarela, tomate e orégano.', priceHalf: 35.00, priceFull: 55.00, emoji: '🍕' },
+            { id: 'piz-milho', category: 'pizzas', name: 'Pizza de Milho', desc: 'Milho verde selecionado, mussarela e orégano.', priceHalf: 35.00, priceFull: 55.00, emoji: '🌽' },
+            { id: 'piz-bacon', category: 'pizzas', name: 'Pizza de Bacon', desc: 'Bacon crocante, mussarela e orégano.', priceHalf: 40.00, priceFull: 65.00, emoji: '🥓' },
+            { id: 'piz-ervilha', category: 'pizzas', name: 'Pizza de Ervilha', desc: 'Ervilha, presunto, tomate, mussarela e orégano.', priceHalf: 35.00, priceFull: 55.00, emoji: '🟢' },
+            { id: 'piz-calabresa', category: 'pizzas', name: 'Pizza de Calabresa', desc: 'Calabresa fatiada, cebola e orégano.', priceHalf: 40.00, priceFull: 65.00, emoji: '🌭' },
+            { id: 'piz-calabresa-cat', category: 'pizzas', name: 'Calabresa c/ Catupiry', desc: 'Calabresa fatiada coberta com catupiry original.', priceHalf: 45.00, priceFull: 70.00, emoji: '🧀' },
+            { id: 'piz-atum', category: 'pizzas', name: 'Pizza de Atum', desc: 'Atum, cebola, mussarela e orégano.', priceHalf: 45.00, priceFull: 70.00, emoji: '🐟' },
+            { id: 'piz-catupiry', category: 'pizzas', name: 'Pizza de Catupiry', desc: 'Catupiry cremoso gratinado e orégano.', priceHalf: 40.00, priceFull: 65.00, emoji: '✨' },
+            { id: 'piz-4queijos', category: 'pizzas', name: 'Pizza 4 Queijos', desc: 'Mussarela, provolone, parmesão e catupiry.', priceHalf: 40.00, priceFull: 65.00, emoji: '🧀' },
+            { id: 'piz-amoda', category: 'pizzas', name: 'Pizza À Moda', desc: 'Presunto, palmito, ervilha, bacon, mussarela e orégano.', priceHalf: 40.00, priceFull: 65.00, emoji: '👑' },
+
+            // Omeletes & Panquecas
+            {
+                id: 'ome-simples',
+                category: 'omeletes',
+                name: 'Omelete Simples',
+                desc: '3 ovos, cheiro verde, cebola, tomate, bacon, brócolis, presunto e queijo.',
+                price: 25.00,
+                emoji: '🍳'
+            },
+            {
+                id: 'ome-frango',
+                category: 'omeletes',
+                name: 'Omelete de Frango',
+                desc: '3 ovos, cheiro verde, cebola, tomate, bacon, brócolis e frango desfiado.',
+                price: 28.00,
+                emoji: '🍗'
+            },
+            {
+                id: 'pan-carne',
+                category: 'omeletes',
+                name: 'Panqueca de Carne',
+                desc: 'Massa artesanal leve recheada com carne moída temperada e molho da casa.',
+                price: 22.00,
+                emoji: '🌯'
+            },
+            {
+                id: 'pan-frango',
+                category: 'omeletes',
+                name: 'Panqueca de Frango c/ Catupiry',
+                desc: 'Frango desfiado suculento com catupiry cremoso e queijo gratinado.',
+                price: 24.00,
+                emoji: '🥘'
+            },
+
+            // Bebidas & Sucos
+            { id: 'beb-devito-guarana', category: 'bebidas', name: 'Devito 2L — Guaraná', desc: 'Refrigerante bem gelado garrafa 2 litros.', price: 10.00, emoji: '🥤' },
+            { id: 'beb-devito-cola', category: 'bebidas', name: 'Devito 2L — Cola', desc: 'Refrigerante bem gelado garrafa 2 litros.', price: 10.00, emoji: '🥤' },
+            { id: 'beb-devito-laranja', category: 'bebidas', name: 'Devito 2L — Laranja', desc: 'Refrigerante bem gelado garrafa 2 litros.', price: 10.00, emoji: '🍊' },
+            { id: 'beb-lata', category: 'bebidas', name: 'Refrigerante Lata 350ml', desc: 'Coca-Cola, Guaraná Antarctica ou Fanta.', price: 6.00, emoji: '🥫' },
+            { id: 'beb-agua', category: 'bebidas', name: 'Água Mineral 500ml', desc: 'Com ou sem gás, gelada.', price: 4.00, emoji: '💧' },
+            { id: 'beb-suco-laranja', category: 'bebidas', name: 'Suco Natural Laranja 500ml', desc: 'Feito na hora com laranjas frescas.', price: 9.00, emoji: '🍹' },
+            { id: 'beb-suco-limao', category: 'bebidas', name: 'Suco Natural Limão 500ml', desc: 'Refrescante e feito na hora.', price: 8.00, emoji: '🍋' },
+            { id: 'beb-suco-maracuja', category: 'bebidas', name: 'Suco Natural Maracujá 500ml', desc: 'Polpa natural de maracujá.', price: 10.00, emoji: '💛' }
+        ];
+
+        /* =========================================================
+           3. APP STATE & PERSISTENCE
+           ========================================================= */
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let cart = loadCart();
+        let orderType = 'delivery';
+        let paymentMethod = 'Pix';
+        let cardType = 'Crédito';
+        let pizzaSizeSelection = {};
+        let comboSelection = {};
+        let comboDevito = 'Guaraná';
+
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+            } catch {
+                // ignore storage errors
+            }
+        }
+
+        function formatBRL(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function handleBackdropClick(event, closeFn) {
+            if (event.target === event.currentTarget) closeFn();
+        }
+
+        /* =========================================================
+           4. RENDER FUNCTIONS
+           ========================================================= */
+        function renderCategories() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat.id;
+                return `
+                    <button type="button" onclick="selectCategory('${cat.id}')"
+                        class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 border transition active:scale-95
+                        ${isActive
+                            ? 'bg-gold text-charcoal border-gold shadow-md shadow-gold/20'
+                            : 'bg-surface text-zinc-300 border-white/10 hover:bg-surfaceLight'}">
+                        <span>${cat.icon}</span>
+                        <span>${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menuContainer');
+            const emptyState = document.getElementById('emptyState');
+            const heroBanner = document.getElementById('heroBanner');
+
+            const query = searchQuery.trim().toLowerCase();
+            heroBanner.classList.toggle('hidden', query.length > 0 || (activeCategory !== 'all' && activeCategory !== 'promos'));
+
+            const filtered = menuItems.filter(item => {
+                const matchCat = activeCategory === 'all' || item.category === activeCategory;
+                const matchQuery = !query ||
+                    item.name.toLowerCase().includes(query) ||
+                    item.desc.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            const sectionsToShow = activeCategory === 'all'
+                ? categories.filter(c => c.id !== 'all')
+                : categories.filter(c => c.id === activeCategory);
+
+            let html = '';
+            sectionsToShow.forEach(cat => {
+                const items = filtered.filter(i => i.category === cat.id);
+                if (items.length === 0) return;
+
+                html += `
+                    <section class="space-y-3 animate-fade-in">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                            <h2 class="text-base sm:text-lg font-extrabold text-cream flex items-center gap-2">
+                                <span>${cat.icon}</span>
+                                <span>${cat.name}</span>
+                            </h2>
+                            <span class="text-xs text-zinc-500 font-semibold">${items.length} ${items.length === 1 ? 'opção' : 'opções'}</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${items.map(renderCard).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderCard(item) {
+            const isPizza = item.category === 'pizzas';
+            const selectedSize = pizzaSizeSelection[item.id] || 'full';
+            const currentPrice = isPizza
+                ? (selectedSize === 'half' ? item.priceHalf : item.priceFull)
+                : item.price;
+
+            const badgeHtml = item.badge
+                ? `<span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider mb-1 ${item.badge === 'LANÇAMENTO' ? 'bg-tomato text-white' : 'bg-gold text-charcoal'}">${item.badge}</span>`
+                : '';
+
+            const pizzaToggleHtml = isPizza ? `
+                <div class="flex gap-1.5 mt-2.5 bg-charcoal p-1 rounded-xl border border-white/10">
+                    <button type="button" onclick="setPizzaSize('${item.id}', 'half')"
+                        class="flex-1 py-1.5 rounded-lg text-[11px] font-bold transition active:scale-95
+                        ${selectedSize === 'half' ? 'bg-gold text-charcoal' : 'text-zinc-400 hover:text-white'}">
+                        Meia • ${formatBRL(item.priceHalf)}
+                    </button>
+                    <button type="button" onclick="setPizzaSize('${item.id}', 'full')"
+                        class="flex-1 py-1.5 rounded-lg text-[11px] font-bold transition active:scale-95
+                        ${selectedSize === 'full' ? 'bg-gold text-charcoal' : 'text-zinc-400 hover:text-white'}">
+                        Inteira • ${formatBRL(item.priceFull)}
+                    </button>
+                </div>
+            ` : '';
+
+            return `
+                <div class="bg-surface rounded-2xl p-3.5 border ${item.badge ? 'border-gold/40' : 'border-white/5'} hover:border-white/20 transition flex flex-col justify-between gap-2 shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-surfaceLight border border-white/10 flex items-center justify-center text-2xl shrink-0">
+                            ${item.emoji}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            ${badgeHtml}
+                            <h3 class="font-bold text-sm text-cream leading-snug">${item.name}</h3>
+                            <p class="text-xs text-zinc-400 mt-0.5 line-clamp-2 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    ${pizzaToggleHtml}
+
+                    <div class="flex items-center justify-between pt-2 mt-1 border-t border-white/5">
+                        <span class="text-base font-black text-gold">${formatBRL(currentPrice)}</span>
+                        ${item.isCombo
+                            ? `<button type="button" onclick="openComboModal()" class="px-3.5 py-2 rounded-xl bg-gold text-charcoal text-xs font-black hover:bg-goldLight active:scale-95 transition shadow">Montar</button>`
+                            : `<button type="button" onclick="quickAdd('${item.id}')" class="w-10 h-10 rounded-xl bg-tomato hover:bg-red-500 text-white font-black text-xl flex items-center justify-center active:scale-90 transition shadow-lg shadow-tomato/20" aria-label="Adicionar ${item.name}">+</button>`
+                        }
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =========================================================
+           5. INTERACTIONS & CART LOGIC
+           ========================================================= */
+        function selectCategory(catId) {
+            playSound('click');
+            activeCategory = catId;
+            renderCategories();
+            renderMenu();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+            renderMenu();
+        }
+
+        function clearSearch() {
+            playSound('click');
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderMenu();
+        }
+
+        function setPizzaSize(itemId, size) {
+            playSound('click');
+            pizzaSizeSelection[itemId] = size;
+            renderMenu();
+        }
+
+        function quickAdd(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+
+            let name = item.name;
+            let price = item.price;
+            let key = item.id;
+            let detail = '';
+
+            if (item.category === 'pizzas') {
+                const size = pizzaSizeSelection[item.id] || 'full';
+                const label = size === 'half' ? 'Meia' : 'Inteira';
+                key = `${item.id}-${size}`;
+                price = size === 'half' ? item.priceHalf : item.priceFull;
+                detail = label;
+            }
+
+            addToCart({ key, name, price, detail });
+        }
+
+        function addToCart({ key, name, price, detail }) {
+            playSound('add');
+            const existing = cart.find(i => i.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ key, name, price, qty: 1, detail });
+            }
+            saveCart();
+            updateCartUI(true);
+            showToast(`${name} adicionado!`);
+        }
+
+        function updateQty(key, delta) {
+            const idx = cart.findIndex(i => i.key === key);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+                playSound('remove');
+            } else {
+                playSound(delta > 0 ? 'add' : 'remove');
+            }
+            saveCart();
+            updateCartUI(false);
+            renderCartItems();
+            if (cart.length === 0) closeCheckoutModal();
+        }
+
+        function getCartTotals() {
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            const totalVal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            return { totalQty, totalVal };
+        }
+
+        function updateCartUI(pulse = false) {
+            const { totalQty, totalVal } = getCartTotals();
+            const bar = document.getElementById('floatingCartBar');
+            const badge = document.getElementById('cartBadge');
+            const totalEl = document.getElementById('cartTotalBar');
+
+            badge.textContent = totalQty;
+            totalEl.textContent = formatBRL(totalVal);
+
+            if (totalQty > 0) {
+                bar.classList.remove('translate-y-24', 'opacity-0');
+                if (pulse) {
+                    badge.classList.remove('animate-pulse-scale');
+                    void badge.offsetWidth;
+                    badge.classList.add('animate-pulse-scale');
+                }
+            } else {
+                bar.classList.add('translate-y-24', 'opacity-0');
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 1700);
+        }
+
+        /* =========================================================
+           6. COMBO MODAL LOGIC
+           ========================================================= */
+        function getComboCount() {
+            return Object.values(comboSelection).reduce((a, b) => a + b, 0);
+        }
+
+        function openComboModal() {
+            playSound('click');
+            comboSelection = {};
+            comboDevito = 'Guaraná';
+            renderComboFlavors();
+            selectDevito('Guaraná', true);
+            const modal = document.getElementById('comboModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeComboModal() {
+            playSound('click');
+            const modal = document.getElementById('comboModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderComboFlavors() {
+            const total = getComboCount();
+            document.getElementById('comboCountBadge').textContent = `${total} / 10`;
+
+            const list = document.getElementById('comboFlavorsList');
+            list.innerHTML = comboFlavors.map(flavor => {
+                const qty = comboSelection[flavor] || 0;
+                return `
+                    <div class="flex items-center justify-between bg-charcoal/80 border ${qty > 0 ? 'border-gold/50' : 'border-white/5'} rounded-xl px-3 py-2">
+                        <span class="text-sm font-medium text-cream">${flavor}</span>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="adjustComboFlavor('${flavor}', -1)"
+                                class="w-8 h-8 rounded-lg bg-surfaceLight text-cream font-bold hover:bg-white/10 active:scale-90 transition">-</button>
+                            <span class="w-5 text-center text-sm font-black text-gold">${qty}</span>
+                            <button type="button" onclick="adjustComboFlavor('${flavor}', 1)"
+                                class="w-8 h-8 rounded-lg bg-tomato text-white font-bold hover:bg-red-500 active:scale-90 transition">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function adjustComboFlavor(flavor, delta) {
+            const total = getComboCount();
+            const current = comboSelection[flavor] || 0;
+            if (delta > 0 && total >= 10) {
+                playSound('remove');
+                showToast('Limite de 10 mini esfihas atingido!');
+                return;
+            }
+            if (delta < 0 && current <= 0) return;
+
+            comboSelection[flavor] = current + delta;
+            if (comboSelection[flavor] === 0) delete comboSelection[flavor];
+            playSound(delta > 0 ? 'add' : 'remove');
+            renderComboFlavors();
+        }
+
+        function autoFillCombo() {
+            playSound('add');
+            comboSelection = {
+                'Calabresa': 2,
+                'Frango com Queijo': 2,
+                '4 Queijos': 2,
+                'Palmito': 2,
+                'Doce de Leite': 1,
+                'Chocolate Branco': 1
+            };
+            renderComboFlavors();
+        }
+
+        function selectDevito(flavor, silent = false) {
+            if (!silent) playSound('click');
+            comboDevito = flavor;
+            document.querySelectorAll('.devito-btn').forEach(btn => {
+                const active = btn.dataset.devito === flavor;
+                btn.className = `devito-btn py-2 px-2 rounded-xl text-xs font-bold border transition ${
+                    active ? 'bg-gold text-charcoal border-gold' : 'bg-surfaceLight text-cream border-white/10'
+                }`;
+            });
+        }
+
+        function addComboToCart() {
+            const total = getComboCount();
+            if (total === 0) {
+                autoFillCombo();
+            }
+            const flavorsText = Object.entries(comboSelection)
+                .map(([f, q]) => `${q}x ${f}`)
+                .join(', ');
+
+            addToCart({
+                key: `combo-${Date.now()}`,
+                name: 'Combo 10 Mini Esfihas + Devito 2L',
+                price: 50.00,
+                detail: `${flavorsText} | Devito ${comboDevito}`
+            });
+            closeComboModal();
+        }
+
+        /* =========================================================
+           7. CHECKOUT MODAL LOGIC
+           ========================================================= */
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            playSound('click');
+            renderCartItems();
+            document.getElementById('checkoutError').classList.add('hidden');
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            playSound('click');
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderCartItems() {
+            const list = document.getElementById('cartItemsList');
+            list.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 bg-charcoal/80 border border-white/10 rounded-2xl p-3">
+                    <div class="min-w-0 flex-1">
+                        <h4 class="text-sm font-bold text-cream leading-snug">${item.name}</h4>
+                        ${item.detail ? `<p class="text-[11px] text-zinc-400 mt-0.5 leading-snug">${item.detail}</p>` : ''}
+                        <span class="block text-xs font-extrabold text-gold mt-1">${formatBRL(item.price * item.qty)}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="updateQty('${item.key}', -1)"
+                            class="w-8 h-8 rounded-xl bg-surfaceLight text-cream font-bold hover:bg-white/10 active:scale-90 transition">-</button>
+                        <span class="w-5 text-center text-sm font-black">${item.qty}</span>
+                        <button type="button" onclick="updateQty('${item.key}', 1)"
+                            class="w-8 h-8 rounded-xl bg-tomato text-white font-bold hover:bg-red-500 active:scale-90 transition">+</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const { totalVal } = getCartTotals();
+            document.getElementById('summarySubtotal').textContent = formatBRL(totalVal);
+            document.getElementById('summaryTotal').textContent = formatBRL(totalVal);
+        }
+
+        function setOrderType(type) {
+            playSound('click');
+            orderType = type;
+            const btnDelivery = document.getElementById('btnDelivery');
+            const btnPickup = document.getElementById('btnPickup');
+            const addressGroup = document.getElementById('addressGroup');
+            const feeEl = document.getElementById('summaryFee');
+
+            if (type === 'delivery') {
+                btnDelivery.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-tomato text-white border-tomato';
+                btnPickup.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-surfaceLight text-zinc-300 border-white/10';
+                addressGroup.classList.remove('hidden');
+                feeEl.textContent = 'A confirmar';
+            } else {
+                btnPickup.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-tomato text-white border-tomato';
+                btnDelivery.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition bg-surfaceLight text-zinc-300 border-white/10';
+                addressGroup.classList.add('hidden');
+                feeEl.textContent = 'Grátis (Retirada)';
+            }
+        }
+
+        function setPayment(method) {
+            playSound('click');
+            paymentMethod = method;
+            document.querySelectorAll('.pay-btn').forEach(btn => {
+                const active = btn.dataset.pay === method;
+                btn.className = `pay-btn py-2 px-1 rounded-xl text-xs font-bold border transition ${
+                    active ? 'bg-gold text-charcoal border-gold' : 'bg-surfaceLight text-cream border-white/10'
+                }`;
+            });
+            document.getElementById('cardTypeGroup').classList.toggle('hidden', method !== 'Cartão');
+            document.getElementById('changeGroup').classList.toggle('hidden', method !== 'Dinheiro');
+        }
+
+        function setCardType(type) {
+            playSound('click');
+            cardType = type;
+            document.querySelectorAll('.card-btn').forEach(btn => {
+                const active = btn.dataset.card === type;
+                btn.className = `card-btn py-2 px-2 rounded-xl text-xs font-bold border transition ${
+                    active ? 'bg-gold text-charcoal border-gold' : 'bg-surfaceLight text-cream border-white/10'
+                }`;
+            });
+        }
+
+        let lastOrderText = '';
+
+        function finalizeOrder() {
+            const name = document.getElementById('customerName').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const change = document.getElementById('cashChange').value.trim();
+            const notes = document.getElementById('orderNotes').value.trim();
+            const errEl = document.getElementById('checkoutError');
+
+            if (!name) {
+                errEl.textContent = 'Por favor, informe seu nome para finalizar.';
+                errEl.classList.remove('hidden');
+                playSound('remove');
+                return;
+            }
+            if (orderType === 'delivery' && !address) {
+                errEl.textContent = 'Informe o endereço de entrega.';
+                errEl.classList.remove('hidden');
+                playSound('remove');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            playSound('success');
+
+            const { totalVal } = getCartTotals();
+            const lines = [
+                '🐭 *PEDIDO — RATINHO & SILVIA*',
+                `👤 *Cliente:* ${name}`,
+                `📦 *Tipo:* ${orderType === 'delivery' ? 'Entrega (Delivery)' : 'Retirada no Balcão'}`,
+                orderType === 'delivery' ? `📍 *Endereço:* ${address}` : '',
+                '',
+                '*Itens do Pedido:*',
+                ...cart.map(i => `• ${i.qty}x ${i.name}${i.detail ? ` (${i.detail})` : ''} — ${formatBRL(i.price * i.qty)}`),
+                '',
+                `💰 *Total:* ${formatBRL(totalVal)}`,
+                `💳 *Pagamento:* ${paymentMethod === 'Cartão' ? `Cartão (${cardType})` : paymentMethod}${paymentMethod === 'Dinheiro' && change ? ` (Troco p/ ${change})` : ''}`,
+                paymentMethod === 'Pix' ? '🧾 *Pix:* Enviarei o comprovante em seguida para confirmar o pedido!' : '',
+                notes ? `📝 *Obs:* ${notes}` : ''
+            ].filter(Boolean);
+
+            lastOrderText = lines.join('\n');
+            document.getElementById('confirmName').textContent = name;
+            document.getElementById('pixNoticeBox').classList.toggle('hidden', paymentMethod !== 'Pix');
+            document.getElementById('whatsappPreview').textContent = lastOrderText;
+            document.getElementById('whatsappLink').href =
+                `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lastOrderText)}`;
+
+            closeCheckoutModal();
+            const confirmModal = document.getElementById('confirmModal');
+            confirmModal.classList.remove('hidden');
+            confirmModal.classList.add('flex');
+        }
+
+        function copyOrderText() {
+            playSound('click');
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(lastOrderText).then(() => {
+                    showToast('Resumo copiado!');
+                }).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        function fallbackCopy() {
+            const textarea = document.createElement('textarea');
+            textarea.value = lastOrderText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('Resumo copiado!');
+        }
+
+        function closeConfirmAndReset() {
+            playSound('click');
+            cart = [];
+            saveCart();
+            updateCartUI(false);
+            const confirmModal = document.getElementById('confirmModal');
+            confirmModal.classList.add('hidden');
+            confirmModal.classList.remove('flex');
+        }
+
+        /* =========================================================
+           8. INITIALIZE APP
+           ========================================================= */
+        renderCategories();
+        renderMenu();
+        updateCartUI(false);
+    </script>
+</body>
+</html>
